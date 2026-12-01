@@ -103,11 +103,23 @@ function WineDetailPage() {
             {/* Colonna destra: icona bicchiere, tipo, titolo, descrizione */}
             <div>
               <div className="inline-flex items-center gap-2.5 text-bordeaux">
-                <SparklingGlassIcon
-                  className="h-5 w-5 shrink-0"
-                  role="img"
-                  aria-label={wd.sparklingIconLabel}
-                />
+                {detail.glassImage ? (
+                  <img
+                    src={detail.glassImage}
+                    alt=""
+                    aria-hidden="true"
+                    width={92}
+                    height={160}
+                    className="h-7 w-auto shrink-0 object-contain"
+                  />
+                ) : (
+                  // SEGNAPOSTO: icona bicchiere generica, in attesa delle icone definitive.
+                  <SparklingGlassIcon
+                    className="h-5 w-5 shrink-0"
+                    role="img"
+                    aria-label={wd.sparklingIconLabel}
+                  />
+                )}
                 <span className="eyebrow">{detail.wineTypeLabel[lang]}</span>
               </div>
 

@@ -52,6 +52,11 @@ export type WineDetail = {
    * Se assente, il pulsante "Scarica la scheda" resta visibile ma inattivo.
    */
   techSheetPdf?: string;
+  /**
+   * ICONA BICCHIERE (opzionale) — file in public/images/bicchieri/
+   * Se assente, viene usato il bicchiere SVG segnaposto.
+   */
+  glassImage?: string;
 };
 
 export type Wine = {
@@ -259,6 +264,7 @@ export const wines: Wine[] = [
       },
       whatsappMessage: whatsappMessage("Robi"),
       techSheetPdf: "/schede/scheda-robi.pdf",
+      glassImage: "/images/bicchieri/poche-bolle-rosso.webp",
     },
   },
   {
@@ -297,6 +303,7 @@ export const wines: Wine[] = [
         en: "Ideal throughout the meal with typical cured meats, fried gnocco, ragù first courses, boiled meats, grilled meat, pizza and medium-aged cheeses.",
       },
       whatsappMessage: whatsappMessage("Il Generale"),
+      glassImage: "/images/bicchieri/poche-bolle-rosso.webp",
     },
   },
   {
@@ -332,6 +339,7 @@ export const wines: Wine[] = [
         en: "Ideal with ragù first courses, mushroom risotto, white and red meats, roasts, mixed cured meats and medium-aged cheeses.",
       },
       whatsappMessage: whatsappMessage("Punto Fermo"),
+      glassImage: "/images/bicchieri/rosso-fermo.webp",
     },
   },
   {

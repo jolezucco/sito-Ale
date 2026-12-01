@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import { site, whatsappLink } from "@/config/site";
@@ -102,5 +105,19 @@ describe("Wine selection", () => {
   it("only links a technical PDF for wine that actually has one", () => {
     const withSheet = wines.filter((wine) => wine.detail?.techSheetPdf);
     expect(withSheet.map((wine) => wine.id)).toEqual(["robi"]);
+  });
+
+  it("uses a real glass icon for the wines that have one", () => {
+    const withGlass = wines.filter((wine) => wine.detail?.glassImage);
+    expect(withGlass.map((wine) => wine.id)).toEqual(["robi", "generale", "punto-fermo"]);
+
+    for (const wine of withGlass) {
+      const file = join(
+        process.cwd(),
+        "public",
+        (wine.detail?.glassImage ?? "").replace(/^\//, ""),
+      );
+      expect(existsSync(file), `manca ${file}`).toBe(true);
+    }
   });
 });

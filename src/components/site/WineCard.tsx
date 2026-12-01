@@ -59,11 +59,22 @@ function TypeTag({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em]",
+        "inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em]",
         className,
       )}
     >
-      <WineGlass className={cn("h-4 w-4", iconClassName)} aria-hidden="true" strokeWidth={1.6} />
+      {wine.detail?.glassImage ? (
+        <img
+          src={wine.detail.glassImage}
+          alt=""
+          aria-hidden="true"
+          width={92}
+          height={160}
+          className={cn("h-5 w-auto shrink-0 object-contain", iconClassName)}
+        />
+      ) : (
+        <WineGlass className={cn("h-4 w-4", iconClassName)} aria-hidden="true" strokeWidth={1.6} />
+      )}
       {t.wines.types[wine.type]}
     </span>
   );
