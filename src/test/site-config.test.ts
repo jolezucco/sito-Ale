@@ -14,6 +14,30 @@ describe("WhatsApp link", () => {
   });
 });
 
+describe("Site configuration", () => {
+  it("uses the real contact details, not placeholders", () => {
+    expect(site.contacts.whatsappNumber).toBe("393205625491");
+    expect(site.contacts.phoneHref).toBe("tel:+393205625491");
+    expect(site.contacts.email).toBe("aziendacarcioffi@gmail.com");
+    expect(site.contacts.instagramUrl).toBe("https://www.instagram.com/carcioffitaly_");
+    expect(site.contacts.address).toContain("Vernasca");
+    expect(site.legal.vatNumber).toBe("P.IVA 01803970332");
+  });
+
+  it("does not leave placeholder phone numbers or emails in the links", () => {
+    const links = [
+      site.contacts.whatsappNumber,
+      site.contacts.phoneHref,
+      site.contacts.instagramUrl,
+      site.contacts.googleMapsUrl,
+      site.contacts.googleMapsEmbedUrl,
+    ];
+    for (const link of links) {
+      expect(link).not.toMatch(/XXX|esempio|nomeazienda/);
+    }
+  });
+});
+
 describe("Wine selection", () => {
   it("lists the eight wines in the requested order", () => {
     expect(wines.map((w) => w.name)).toEqual([

@@ -16,8 +16,8 @@ export const site = {
   logoMainOnDark: "/images/loghi/logo-carcioffi.png",
   /** LOGO COMODA BIKE — public/images/loghi/logo-comoda-bike.png */
   logoSecondary: "/images/loghi/logo-comoda-bike.png",
-  /** LINK DEL LOGO COMODA BIKE — per ora vuoto: incolla qui il sito o il profilo Instagram (es. "https://...") */
-  logoSecondaryUrl: "",
+  /** LINK DEL LOGO COMODA BIKE */
+  logoSecondaryUrl: "https://www.lacomodabike.it/",
 
   /** IMMAGINE DELLA VIGNA (hero) — versione desktop e versione verticale per smartphone */
   heroImage: "/images/hero-vigna.webp",
@@ -30,29 +30,29 @@ export const site = {
   catalogPdf: "/catalogo/catalogo-vini.pdf",
 
   contacts: {
-    /** NUMERO WHATSAPP — solo cifre con prefisso internazionale, senza "+" né spazi (es. 393331234567) */
-    whatsappNumber: "39XXXXXXXXXX",
+    /** NUMERO WHATSAPP — solo cifre con prefisso internazionale, senza "+" né spazi */
+    whatsappNumber: "393205625491",
     /** Numero come viene mostrato sul sito */
-    whatsappDisplay: "+39 XXX XXX XXXX",
+    whatsappDisplay: "+39 320 562 5491",
     /** Telefono mostrato nel footer */
-    phoneDisplay: "+39 XXX XXX XXXX",
-    phoneHref: "tel:+39XXXXXXXXXX",
+    phoneDisplay: "+39 320 562 5491",
+    phoneHref: "tel:+393205625491",
     /** EMAIL */
-    email: "info@esempio.it",
+    email: "aziendacarcioffi@gmail.com",
     /** INSTAGRAM — nome utente e link al profilo */
-    instagramHandle: "@nomeazienda",
-    instagramUrl: "https://www.instagram.com/nomeazienda",
+    instagramHandle: "@carcioffitaly_",
+    instagramUrl: "https://www.instagram.com/carcioffitaly_",
     /** INDIRIZZO */
-    address: "Via di esempio 1, Comune, Italia",
-    /** LINK GOOGLE MAPS (pulsante "Apri in Google Maps") — incolla qui il link di condivisione della tua sede */
-    googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Via+di+esempio+1+Comune+Italia",
+    address: "Località Mangiavacca 1, 29010 Vernasca (PC), Italia",
+    /** LINK GOOGLE MAPS (pulsante "Apri in Google Maps") */
+    googleMapsUrl: "https://maps.app.goo.gl/cERcLaQiUpuSKrGL7",
     /** MAPPA INCORPORATA — da Google Maps: Condividi → Incorpora una mappa → copia solo l'URL "src" */
     googleMapsEmbedUrl:
-      "https://www.google.com/maps?q=Via%20di%20esempio%201%2C%20Comune%2C%20Italia&output=embed",
+      "https://www.google.com/maps?q=Azienda%20Agricola%20Carcioffi%2C%20Localit%C3%A0%20Mangiavacca%201%2C%2029010%20Vernasca%20PC&output=embed",
   },
 
   legal: {
-    vatNumber: "P.IVA 00000000000",
+    vatNumber: "P.IVA 01803970332",
     privacyUrl: "#privacy-policy",
     cookieUrl: "#cookie-policy",
   },
