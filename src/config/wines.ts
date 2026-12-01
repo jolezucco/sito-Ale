@@ -9,6 +9,10 @@
  *  - image: IMMAGINE DELLA BOTTIGLIA (cartella public/images/bottiglie)
  *  - alt: testo alternativo (IT / EN)
  *  - cardStyle: stile grafico della card (vedi WineCard.tsx)
+ *  - detail: scheda del vino (attiva la pagina /vini/<id>)
+ *
+ * La pagina /vini/<id> usa lo stesso identico pattern per tutti i vini:
+ * basta compilare `detail`, nessun file nuovo.
  *
  * Quando avrai scelto lo stile definitivo, imposta lo stesso cardStyle per tutti.
  */
@@ -43,8 +47,11 @@ export type WineDetail = {
   sensory: SensoryProfile;
   pairings: Localized;
   whatsappMessage: Localized;
-  /** SCHEDA TECNICA PDF — sostituisci il file in public/schede/ */
-  techSheetPdf: string;
+  /**
+   * SCHEDA TECNICA PDF (opzionale) — file in public/schede/
+   * Se assente, il pulsante "Scarica la scheda" resta visibile ma inattivo.
+   */
+  techSheetPdf?: string;
 };
 
 export type Wine = {
@@ -58,72 +65,183 @@ export type Wine = {
   detail?: WineDetail;
 };
 
-const subtitlePlaceholder: Localized = {
-  it: "Nome o tipologia del vino",
-  en: "Wine name or variety",
-};
-
 const bottle = (file: string) => `/images/bottiglie/${file}`;
+
+const whatsappMessage = (wineName: string): Localized => ({
+  it: `Ciao, vorrei ricevere informazioni su disponibilità, spedizione e prezzo del vino ${wineName}.`,
+  en: `Hello, I would like to receive information about availability, shipping and price of ${wineName} wine.`,
+});
 
 export const wines: Wine[] = [
   {
     id: "prima-luna",
     name: "Prima Luna",
-    subtitle: subtitlePlaceholder,
-    type: "rosso",
-    image: bottle("bottiglia-rosso.webp"),
-    alt: { it: "Bottiglia di Prima Luna, vino rosso", en: "Bottle of Prima Luna, red wine" },
+    subtitle: { it: "Vino bianco spumante secco", en: "Dry sparkling white wine" },
+    type: "bianco",
+    image: bottle("bottiglia-bianco.webp"),
+    alt: {
+      it: "Bottiglia di Prima Luna, vino bianco spumante secco",
+      en: "Bottle of Prima Luna, dry sparkling white wine",
+    },
     cardStyle: "lino",
+    detail: {
+      wineTypeLabel: { it: "Vino bianco", en: "White wine" },
+      shortDescription: { it: "Vino bianco spumante secco", en: "Dry sparkling white wine" },
+      description: {
+        it: "Prima Luna è un Ortrugo 100% spumante extra dry, dal colore giallo paglierino scarico con riflessi verdolini e perlage fine. Il profumo è fragrante di fiori bianchi, mela verde, pera e agrumi. Un sorso fresco e sapido, piacevolmente morbido e dal finale pulito.",
+        en: "Prima Luna is a 100% Ortrugo extra dry sparkling wine, pale straw yellow with greenish reflections and a fine perlage. The nose is fragrant with white flowers, green apple, pear and citrus. The sip is fresh and savoury, pleasantly soft with a clean finish.",
+      },
+      servingTemp: "6–8 °C",
+      alcohol: "11% vol",
+      grapes: [{ name: "Ortrugo", percentage: 100 }],
+      sensory: {
+        sweetness: 2,
+        acidity: 3,
+        fruitiness: 2,
+        body: 2,
+        aroma: 3,
+      },
+      pairings: {
+        it: "Ideale come aperitivo e in abbinamento a salumi dolci, formaggi freschi, primi e secondi delicati o di pesce.",
+        en: "Ideal as an aperitif and paired with sweet cured meats, fresh cheeses, delicate first and second courses or fish dishes.",
+      },
+      whatsappMessage: whatsappMessage("Prima Luna"),
+    },
   },
   {
     id: "corla",
-    name: "Corla",
-    subtitle: subtitlePlaceholder,
-    type: "rosso",
-    image: bottle("bottiglia-rosso.webp"),
-    alt: { it: "Bottiglia di Corla, vino rosso", en: "Bottle of Corla, red wine" },
+    name: "La Corla",
+    subtitle: { it: "Vino bianco spumante amabile", en: "Off-dry sparkling white wine" },
+    type: "bianco",
+    image: bottle("bottiglia-bianco.webp"),
+    alt: {
+      it: "Bottiglia di La Corla, vino bianco spumante amabile",
+      en: "Bottle of La Corla, off-dry sparkling white wine",
+    },
     cardStyle: "lino",
+    detail: {
+      wineTypeLabel: { it: "Vino bianco", en: "White wine" },
+      shortDescription: { it: "Vino bianco spumante amabile", en: "Off-dry sparkling white wine" },
+      description: {
+        it: "La Corla è un vino spumante amabile ottenuto da uve Moscato e Malvasia, dal colore giallo paglierino luminoso con riflessi dorati e perlage fine. Il profumo è intenso e aromatico, con note di fior d'arancio, salvia, pesca bianca e albicocca. Un sorso amabile, cremoso, fresco e avvolgente.",
+        en: "La Corla is an off-dry sparkling wine made from Moscato and Malvasia grapes, bright straw yellow with golden reflections and a fine perlage. The nose is intense and aromatic, with notes of orange blossom, sage, white peach and apricot. The sip is off-dry, creamy, fresh and enveloping.",
+      },
+      servingTemp: "6–8 °C",
+      alcohol: "11% vol",
+      grapes: [
+        { name: "Malvasia", percentage: 50 },
+        { name: "Moscato", percentage: 50 },
+      ],
+      sensory: {
+        sweetness: 3,
+        acidity: 3,
+        fruitiness: 4,
+        body: 2,
+        aroma: 4,
+      },
+      pairings: {
+        it: "Ideale sia come aperitivo sfizioso sia in abbinamento a formaggi erborinati o stagionati; a fine pasto è perfetto con pasticceria secca, crostate di frutta e dolci lievitati.",
+        en: "Ideal both as a tasty aperitif and paired with blue or aged cheeses; at the end of a meal it is perfect with dry pastries, fruit tarts and leavened desserts.",
+      },
+      whatsappMessage: whatsappMessage("La Corla"),
+    },
   },
   {
     id: "bianco-perla",
     name: "Bianco Perla",
-    subtitle: subtitlePlaceholder,
+    subtitle: { it: "Vino bianco spumante secco", en: "Dry sparkling white wine" },
     type: "bianco",
     image: bottle("bottiglia-bianco.webp"),
-    alt: { it: "Bottiglia di Bianco Perla, vino bianco", en: "Bottle of Bianco Perla, white wine" },
+    alt: {
+      it: "Bottiglia di Bianco Perla, vino bianco spumante secco",
+      en: "Bottle of Bianco Perla, dry sparkling white wine",
+    },
     cardStyle: "lino",
+    detail: {
+      wineTypeLabel: { it: "Vino bianco", en: "White wine" },
+      shortDescription: { it: "Vino bianco spumante secco", en: "Dry sparkling white wine" },
+      description: {
+        it: "Bianco Perla è un vino spumante bianco extra dry da uve Ortrugo, Malvasia e Barbera, dal colore giallo paglierino luminoso, con spuma esuberante ed effervescenza vivace e ricca. Il bouquet è elegante, con note di pesca bianca, fiori di campo, salvia e scorza di limone. Un sorso ben equilibrato, dal finale lungo e armonico.",
+        en: "Bianco Perla is an extra dry sparkling white wine from Ortrugo, Malvasia and Barbera grapes, bright straw yellow with an exuberant foam and a lively, rich effervescence. The bouquet is elegant, with notes of white peach, wild flowers, sage and lemon zest. The sip is well balanced, with a long and harmonious finish.",
+      },
+      servingTemp: "6–8 °C",
+      alcohol: "11% vol",
+      grapes: [
+        { name: "Ortrugo", percentage: 80 },
+        { name: "Malvasia", percentage: 15 },
+        { name: "Barbera", percentage: 5 },
+      ],
+      sensory: {
+        sweetness: 2,
+        acidity: 3,
+        fruitiness: 3,
+        body: 3,
+        aroma: 3,
+      },
+      pairings: {
+        it: "Ideale a tutti i pasti con fritture di pesce e verdure, sushi e cucina etnica leggermente speziata, primi piatti ripieni, tartare di pesce e formaggi a crosta fiorita.",
+        en: "Ideal throughout the meal with fried fish and vegetables, sushi and lightly spiced ethnic cuisine, filled first courses, fish tartare and soft-rind cheeses.",
+      },
+      whatsappMessage: whatsappMessage("Bianco Perla"),
+    },
   },
   {
     id: "carciofino",
     name: "Carciofino",
-    subtitle: subtitlePlaceholder,
-    type: "bianco",
-    image: bottle("bottiglia-bianco.webp"),
-    alt: { it: "Bottiglia di Carciofino, vino bianco", en: "Bottle of Carciofino, white wine" },
+    subtitle: { it: "Vino rosato spumante amabile", en: "Off-dry sparkling rosé wine" },
+    type: "rosato",
+    image: bottle("bottiglia-rosato.webp"),
+    alt: {
+      it: "Bottiglia di Carciofino, vino rosato spumante amabile",
+      en: "Bottle of Carciofino, off-dry sparkling rosé wine",
+    },
     cardStyle: "lino",
+    detail: {
+      wineTypeLabel: { it: "Vino rosato", en: "Rosé wine" },
+      shortDescription: { it: "Vino rosato spumante amabile", en: "Off-dry sparkling rosé wine" },
+      description: {
+        it: "Carciofino è un vino spumante rosato ottenuto da uve Barbera vinificate in rosa, dal colore rosa tenue e brillante con riflessi corallo e spuma generosa, dall'effervescenza vivace e fitta. Il profumo è fragrante di fragolina di bosco, lampone, melagrana e rosa canina. Un sorso fresco, vibrante, sapido e piacevolmente dissetante.",
+        en: "Carciofino is a sparkling rosé wine made from Barbera grapes vinified as rosé, pale and bright pink with coral reflections and a generous foam, with a lively and dense effervescence. The nose is fragrant with wild strawberry, raspberry, pomegranate and dog rose. The sip is fresh, vibrant, savoury and pleasantly thirst-quenching.",
+      },
+      servingTemp: "10–12 °C",
+      alcohol: "11% vol",
+      grapes: [{ name: "Barbera", percentage: 100 }],
+      sensory: {
+        sweetness: 2,
+        acidity: 4,
+        fruitiness: 4,
+        body: 2,
+        aroma: 4,
+      },
+      pairings: {
+        it: "Ideale come aperitivo e a tutti i pasti con salumi, pizza, primi piatti al pomodoro o ai frutti di mare, pesce alla griglia e carni bianche.",
+        en: "Ideal as an aperitif and throughout the meal with cured meats, pizza, tomato or seafood first courses, grilled fish and white meats.",
+      },
+      whatsappMessage: whatsappMessage("Carciofino"),
+    },
   },
   {
     id: "robi",
     name: "Robi",
-    subtitle: { it: "Vino rosso spumante dry", en: "Dry sparkling red wine" },
+    subtitle: { it: "Vino rosso spumante amabile", en: "Off-dry sparkling red wine" },
     type: "rosso",
     image: bottle("bottiglia-rosso.webp"),
     alt: {
-      it: "Bottiglia di Robi, vino rosso spumante dry",
-      en: "Bottle of Robi, dry sparkling red wine",
+      it: "Bottiglia di Robi, vino rosso spumante amabile",
+      en: "Bottle of Robi, off-dry sparkling red wine",
     },
     cardStyle: "lino",
     detail: {
       wineTypeLabel: { it: "Vino rosso", en: "Red wine" },
-      shortDescription: { it: "Vino rosso spumante dry", en: "Dry sparkling red wine" },
+      shortDescription: { it: "Vino rosso spumante amabile", en: "Off-dry sparkling red wine" },
       description: {
-        it: "Robi è un vino rosso spumante dry dal carattere vivace e piacevolmente fruttato. Le sue bollicine accompagnano profumi intensi e un corpo equilibrato, creando un sorso fresco e versatile. È ideale per momenti conviviali, aperitivi e abbinamenti con piatti saporiti della tradizione.",
-        en: "Robi is a dry sparkling red wine with a lively, pleasantly fruity character. Its bubbles accompany intense aromas and a balanced body, creating a fresh and versatile sip. Ideal for convivial moments, aperitifs and pairings with savoury traditional dishes.",
+        it: "Robi è un vino frizzante dal colore rosso rubino brillante, dal corpo pieno e dal profumo fruttato e intenso. Un sorso vivace e piacevolmente fruttato, ideale per i momenti conviviali e fuori dai pasti.",
+        en: "Robi is a sparkling wine with a bright ruby red colour, a full body and an intense, fruity aroma. The sip is lively and pleasantly fruity, ideal for convivial moments and outside meals.",
       },
       servingTemp: "10–12 °C",
       alcohol: "12% vol",
       grapes: [
-        { name: "Croatina", percentage: 30 },
+        { name: "Croatina (località della Bogarda)", percentage: 30 },
         { name: "Barbera", percentage: 25 },
         { name: "Ervi", percentage: 40 },
         { name: "Ancellotta", percentage: 5 },
@@ -136,41 +254,122 @@ export const wines: Wine[] = [
         aroma: 3,
       },
       pairings: {
-        it: "Ideale con salumi, formaggi stagionati, primi piatti saporiti, carni rosse e aperitivi della tradizione.",
-        en: "Ideal with cured meats, aged cheeses, savoury pasta dishes, red meats and traditional aperitifs.",
+        it: "Consigliato fuori dai pasti, è ideale per merende con salumi, affettati e formaggi freschi.",
+        en: "Recommended outside meals, it is ideal for afternoon snacks with cured meats, cold cuts and fresh cheeses.",
       },
-      whatsappMessage: {
-        it: "Ciao, vorrei ricevere informazioni su disponibilità, spedizione e prezzo del vino Robi.",
-        en: "Hello, I would like to receive information about availability, shipping and price of Robi wine.",
-      },
+      whatsappMessage: whatsappMessage("Robi"),
       techSheetPdf: "/schede/scheda-robi.pdf",
     },
   },
   {
     id: "generale",
-    name: "Generale",
-    subtitle: subtitlePlaceholder,
+    name: "Il Generale",
+    subtitle: { it: "Vino rosso spumante secco", en: "Dry sparkling red wine" },
     type: "rosso",
     image: bottle("bottiglia-rosso.webp"),
-    alt: { it: "Bottiglia di Generale, vino rosso", en: "Bottle of Generale, red wine" },
+    alt: {
+      it: "Bottiglia di Il Generale, vino rosso spumante secco",
+      en: "Bottle of Il Generale, dry sparkling red wine",
+    },
     cardStyle: "lino",
+    detail: {
+      wineTypeLabel: { it: "Vino rosso", en: "Red wine" },
+      shortDescription: { it: "Vino rosso spumante secco", en: "Dry sparkling red wine" },
+      description: {
+        it: "Il Generale è un vino frizzante rosso ottenuto da uve Barbera e Croatina, dal colore rosso rubino brillante con riflessi violacei e spuma vivace e briosa. Il profumo è fresco e fragrante, con note di ciliegia, marasca, mora e viola. Un sorso allegro ed equilibrato, sapido e dal finale asciutto e pulito.",
+        en: "Il Generale is a sparkling red wine made from Barbera and Croatina grapes, bright ruby red with purple reflections and a lively, sparkling foam. The nose is fresh and fragrant, with notes of cherry, sour cherry, blackberry and violet. The sip is cheerful and balanced, savoury with a dry, clean finish.",
+      },
+      servingTemp: "10–12 °C",
+      alcohol: "12% vol",
+      grapes: [
+        { name: "Croatina (località della Bogarda)", percentage: 30 },
+        { name: "Barbera", percentage: 70 },
+      ],
+      sensory: {
+        sweetness: 2,
+        acidity: 2,
+        fruitiness: 3,
+        body: 3,
+        aroma: 3,
+      },
+      pairings: {
+        it: "Ideale a tutti i pasti con salumi tipici, gnocco fritto, primi piatti al ragù, bolliti, grigliate di carne, pizza e formaggi di media stagionatura.",
+        en: "Ideal throughout the meal with typical cured meats, fried gnocco, ragù first courses, boiled meats, grilled meat, pizza and medium-aged cheeses.",
+      },
+      whatsappMessage: whatsappMessage("Il Generale"),
+    },
   },
   {
     id: "punto-fermo",
     name: "Punto Fermo",
-    subtitle: subtitlePlaceholder,
-    type: "bianco",
-    image: bottle("bottiglia-bianco.webp"),
-    alt: { it: "Bottiglia di Punto Fermo, vino bianco", en: "Bottle of Punto Fermo, white wine" },
+    subtitle: { it: "Vino rosso fermo", en: "Still red wine" },
+    type: "rosso",
+    image: bottle("bottiglia-rosso.webp"),
+    alt: {
+      it: "Bottiglia di Punto Fermo, vino rosso fermo",
+      en: "Bottle of Punto Fermo, still red wine",
+    },
     cardStyle: "lino",
+    detail: {
+      wineTypeLabel: { it: "Vino rosso", en: "Red wine" },
+      shortDescription: { it: "Vino rosso fermo", en: "Still red wine" },
+      description: {
+        it: "Punto Fermo è un vino fermo, affinato esclusivamente 12 mesi in acciaio senza passaggi in legno, dal colore rosso rubino intenso con riflessi violacei. Il profumo è avvolgente, con note di prugna, ciliegia, mora e delicate sfumature erbacee. Un sorso morbido, fresco e rotondo, dai tannini vellutati.",
+        en: "Punto Fermo is a still wine, aged exclusively for 12 months in steel without any oak ageing, intense ruby red with purple reflections. The nose is enveloping, with notes of plum, cherry, blackberry and delicate herbal hints. The sip is soft, fresh and round, with velvety tannins.",
+      },
+      servingTemp: "10–12 °C",
+      alcohol: "13% vol",
+      grapes: [{ name: "Merlot", percentage: 100 }],
+      sensory: {
+        sweetness: 1,
+        acidity: 2,
+        fruitiness: 3,
+        body: 3,
+        aroma: 4,
+      },
+      pairings: {
+        it: "Ideale con primi piatti al ragù, risotti ai funghi, carni bianche e rosse, arrosti, salumi misti e formaggi di media stagionatura.",
+        en: "Ideal with ragù first courses, mushroom risotto, white and red meats, roasts, mixed cured meats and medium-aged cheeses.",
+      },
+      whatsappMessage: whatsappMessage("Punto Fermo"),
+    },
   },
   {
     id: "passito",
-    name: "Passito",
-    subtitle: subtitlePlaceholder,
+    name: "1952",
+    subtitle: { it: "Vino passito 1952 dolce", en: "1952 sweet passito wine" },
     type: "passito",
     image: bottle("bottiglia-passito.webp"),
-    alt: { it: "Bottiglia di Passito, vino passito", en: "Bottle of Passito, dessert wine" },
+    alt: {
+      it: "Bottiglia di 1952, vino passito dolce",
+      en: "Bottle of 1952, sweet passito wine",
+    },
     cardStyle: "lino",
+    detail: {
+      wineTypeLabel: { it: "Vino passito", en: "Passito wine" },
+      shortDescription: { it: "Vino passito 1952 dolce", en: "1952 sweet passito wine" },
+      description: {
+        it: "Il 1952 è un vino passito dolce affinato in botti di rovere, dal colore ambrato intenso e profondo con riflessi mogano. Il bouquet è ricco e complesso, con note di fichi secchi, datteri, agrumi canditi, miele di castagno, vaniglia e spezie dolci. Un sorso vellutato e avvolgente, ben equilibrato dalla freschezza e dal finale lunghissimo.",
+        en: "1952 is a sweet passito wine aged in oak barrels, deep and intense amber with mahogany reflections. The bouquet is rich and complex, with notes of dried figs, dates, candied citrus, chestnut honey, vanilla and sweet spices. The sip is velvety and enveloping, well balanced by freshness with a very long finish.",
+      },
+      servingTemp: "12–14 °C",
+      alcohol: "15% vol",
+      grapes: [{ name: "Uve bianche autoctone", percentage: 100 }],
+      sensory: {
+        sweetness: 4,
+        acidity: 2,
+        fruitiness: 4,
+        body: 4,
+        aroma: 3,
+      },
+      pairings: {
+        it: "Ideale come vino da meditazione o in abbinamento a formaggi erborinati e molto stagionati, foie gras, pasticceria secca alle mandorle e crostate di frutta.",
+        en: "Ideal as a meditation wine or paired with blue and very aged cheeses, foie gras, almond pastries and fruit tarts.",
+      },
+      whatsappMessage: whatsappMessage("1952"),
+    },
   },
 ];
+
+/** Usato dai test e dalla UI: verifica che tutti i vini abbiano la scheda completa. */
+export const winesWithDetail = wines.filter((wine) => wine.detail !== undefined);

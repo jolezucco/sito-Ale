@@ -233,17 +233,33 @@ function WineDetailPage() {
                 {wd.buyCta}
               </a>
 
-              <a
-                href={detail.techSheetPdf}
-                download
-                className="group inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full border-2 border-vine bg-transparent px-6 py-3 text-sm font-semibold text-vine transition-all duration-300 hover:bg-vine hover:text-primary-foreground active:scale-[0.98] sm:w-auto"
-              >
-                <Download
-                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"
-                  aria-hidden="true"
-                />
-                {wd.downloadSheet}
-              </a>
+              {detail.techSheetPdf ? (
+                <a
+                  href={detail.techSheetPdf}
+                  download
+                  className="group inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full border-2 border-vine bg-transparent px-6 py-3 text-sm font-semibold text-vine transition-all duration-300 hover:bg-vine hover:text-primary-foreground active:scale-[0.98] sm:w-auto"
+                >
+                  <Download
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                  {wd.downloadSheet}
+                </a>
+              ) : (
+                // SEGNAPOSTO: scheda PDF non ancora disponibile.
+                // Aggiungi il file in public/schede/ e `techSheetPdf` in src/config/wines.ts.
+                <button
+                  type="button"
+                  title={wd.downloadSheetPending}
+                  className="group inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border-2 border-vine bg-transparent px-6 py-3 text-sm font-semibold text-vine transition-all duration-300 hover:bg-vine hover:text-primary-foreground active:scale-[0.98] sm:w-auto"
+                >
+                  <Download
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                  {wd.downloadSheet}
+                </button>
+              )}
             </div>
           </Reveal>
         </div>

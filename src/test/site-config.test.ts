@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { site, whatsappLink } from "@/config/site";
-import { wines } from "@/config/wines";
+import { wines, winesWithDetail } from "@/config/wines";
 import { translations } from "@/i18n/translations";
 
 describe("WhatsApp link", () => {
@@ -18,18 +18,41 @@ describe("Wine selection", () => {
   it("lists the eight wines in the requested order", () => {
     expect(wines.map((w) => w.name)).toEqual([
       "Prima Luna",
-      "Corla",
+      "La Corla",
       "Bianco Perla",
       "Carciofino",
       "Robi",
-      "Generale",
+      "Il Generale",
       "Punto Fermo",
-      "Passito",
+      "1952",
     ]);
   });
 
   it("uses the chosen 'lino' style for every card", () => {
     expect(wines.every((w) => w.cardStyle === "lino")).toBe(true);
+  });
+
+  it("gives every wine a complete detail page", () => {
+    expect(winesWithDetail).toHaveLength(wines.length);
+
+    for (const wine of wines) {
+      expect(wine.detail, `${wine.name} non ha la scheda`).toBeDefined();
+      const detail = wine.detail;
+      if (!detail) continue;
+
+      expect(detail.wineTypeLabel.it.length).toBeGreaterThan(0);
+      expect(detail.shortDescription.it.length).toBeGreaterThan(0);
+      expect(detail.description.it.length).toBeGreaterThan(0);
+      expect(detail.description.en.length).toBeGreaterThan(0);
+      expect(detail.pairings.it.length).toBeGreaterThan(0);
+      expect(detail.grapes.length).toBeGreaterThan(0);
+      expect(detail.grapes.reduce((sum, grape) => sum + grape.percentage, 0)).toBe(100);
+      expect(
+        Object.values(detail.sensory).every(
+          (value) => Number.isInteger(value) && value >= 1 && value <= 4,
+        ),
+      ).toBe(true);
+    }
   });
 
   it("includes Robi detail data with grapes summing to 100% and sensory values in 1-4", () => {
@@ -50,5 +73,10 @@ describe("Wine selection", () => {
     expect(new URL(wa).searchParams.get("text")).toBe(
       "Ciao, vorrei ricevere informazioni su disponibilità, spedizione e prezzo del vino Robi.",
     );
+  });
+
+  it("only links a technical PDF for wine that actually has one", () => {
+    const withSheet = wines.filter((wine) => wine.detail?.techSheetPdf);
+    expect(withSheet.map((wine) => wine.id)).toEqual(["robi"]);
   });
 });

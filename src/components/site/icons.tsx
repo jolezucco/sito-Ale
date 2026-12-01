@@ -77,7 +77,11 @@ export function HillsOrnament(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-/** Icona minimale di un bicchiere di vino (predisposta per indicare la frizzantezza) */
+/**
+ * Icona SEGNAPOSTO: bicchiere generico, identico per tutti i vini.
+ * Quando saranno pronti i bicchieri definitivi (bollicine e colore per vino),
+ * sostituisci questo componente e aggiungi il dato in src/config/wines.ts.
+ */
 export function SparklingGlassIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg

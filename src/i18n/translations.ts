@@ -90,6 +90,7 @@ export const translations = {
         "Per conoscere disponibilità, modalità di spedizione e prezzi, contattami direttamente su WhatsApp.",
       buyCta: "Contattami su WhatsApp",
       downloadSheet: "Scarica la scheda del vino",
+      downloadSheetPending: "Scheda tecnica in preparazione",
     },
   },
   en: {
@@ -171,6 +172,7 @@ export const translations = {
         "To find out about availability, shipping and prices, contact me directly on WhatsApp.",
       buyCta: "Contact me on WhatsApp",
       downloadSheet: "Download the wine sheet",
+      downloadSheetPending: "Technical sheet coming soon",
     },
   },
 } as const;
