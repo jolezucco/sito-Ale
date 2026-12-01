@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Carcioffi — sito vini e spumanti
 
-## Getting Started
+Sito vetrina della cantina Carcioffi: selezione vini, etichette personalizzate,
+contatti e schede vino. Realizzato con **TanStack Start + React 19 + Vite +
+Tailwind CSS v4**, compilato con **Nitro** per il deploy su **Vercel**.
 
-First, run the development server:
+## Sviluppo
 
-```bash
+Serve Node.js 22 o superiore.
+
+```sh
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Il dev server parte su `http://localhost:8080` (o sulla prima porta libera).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build e deploy su Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+npm run build
+```
 
-## Learn More
+La build genera `.vercel/output` (Build Output API v3), pronto per Vercel.
 
-To learn more about Next.js, take a look at the following resources:
+1. Importa il repository GitHub in [Vercel](https://vercel.com/new).
+2. Vercel rileva **TanStack Start** e usa `npm run build`.
+3. Node.js: **22.x** (già dichiarato in `engines`).
+4. Nessuna variabile d'ambiente è necessaria.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+In alternativa, da terminale:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```sh
+npx vercel deploy --prebuilt
+```
 
-## Deploy on Vercel
+Ogni push su `main` crea un deploy di produzione; le altre branche generano
+anteprime.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Contenuti
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Tutti i testi e le immagini modificabili stanno in tre file:
+
+- `src/config/site.ts` — contatti, link, loghi e percorsi immagini
+- `src/config/wines.ts` — elenco vini, dettagli e schede PDF
+- `src/i18n/translations.ts` — testi IT/EN
+
+`GUIDA-CONTENUTI.md` mappa ogni segnaposto al file da modificare.
+
+## Comandi utili
+
+```sh
+npm run dev      # sviluppo
+npm run build    # build di produzione (.vercel/output)
+npm run preview  # anteprima della build
+npm test         # test Vitest
+npm run lint     # ESLint
+npm run format   # Prettier
+```
