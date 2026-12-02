@@ -237,7 +237,7 @@ export const wines: Wine[] = [
       servingTemp: "10–12 °C",
       alcohol: "12% vol",
       grapes: [
-        { name: "Croatina (località della Bogarda)", percentage: 30 },
+        { name: "Croatina (localmente bonarda)", percentage: 30 },
         { name: "Barbera", percentage: 25 },
         { name: "Ervi", percentage: 40 },
         { name: "Ancellotta", percentage: 5 },
@@ -278,7 +278,7 @@ export const wines: Wine[] = [
       servingTemp: "10–12 °C",
       alcohol: "12% vol",
       grapes: [
-        { name: "Croatina (località della Bogarda)", percentage: 30 },
+        { name: "Croatina (localmente bonarda)", percentage: 30 },
         { name: "Barbera", percentage: 70 },
       ],
       sensory: {
