@@ -25,8 +25,7 @@
 
 Sostituendo un file con lo **stesso nome** non serve toccare il codice.
 
-## Stile delle card
+## Card dei vini
 
-Ogni vino ha un `cardStyle` in `src/config/wines.ts`. Scelto lo stile definitivo, imposta lo
-stesso valore per tutti e metti `SHOW_STYLE_CAPTIONS = false` in
-`src/components/site/WineSelection.tsx` per togliere le didascalie "Proposta stile".
+Le card della home usano un unico stile (`LinoCard` in `src/components/site/WineCard.tsx`).
+Per cambiarne l'aspetto si modifica quel componente: non ci sono più varianti multiple.

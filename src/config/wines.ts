@@ -8,19 +8,13 @@
  *  - type: "rosso" | "bianco" | "rosato" | "passito"
  *  - image: IMMAGINE DELLA BOTTIGLIA (cartella public/images/bottiglie)
  *  - alt: testo alternativo (IT / EN)
- *  - cardStyle: stile grafico della card (vedi WineCard.tsx)
  *  - detail: scheda del vino (attiva la pagina /vini/<id>)
  *
  * La pagina /vini/<id> usa lo stesso identico pattern per tutti i vini:
  * basta compilare `detail`, nessun file nuovo.
- *
- * Quando avrai scelto lo stile definitivo, imposta lo stesso cardStyle per tutti.
  */
 
 export type WineType = "rosso" | "bianco" | "rosato" | "passito";
-
-export type CardStyle =
-  "minimal" | "catalogo" | "lino" | "salvia" | "sabbia" | "nicchia" | "pietra" | "cerchio";
 
 export type Localized = { it: string; en: string };
 
@@ -66,7 +60,6 @@ export type Wine = {
   type: WineType;
   image: string;
   alt: Localized;
-  cardStyle: CardStyle;
   detail?: WineDetail;
 };
 
@@ -88,7 +81,6 @@ export const wines: Wine[] = [
       it: "Bottiglia di Prima Luna, vino bianco spumante secco",
       en: "Bottle of Prima Luna, dry sparkling white wine",
     },
-    cardStyle: "lino",
     detail: {
       wineTypeLabel: { it: "Vino bianco", en: "White wine" },
       shortDescription: { it: "Vino bianco spumante secco", en: "Dry sparkling white wine" },
@@ -123,7 +115,6 @@ export const wines: Wine[] = [
       it: "Bottiglia di La Corla, vino bianco spumante amabile",
       en: "Bottle of La Corla, off-dry sparkling white wine",
     },
-    cardStyle: "lino",
     detail: {
       wineTypeLabel: { it: "Vino bianco", en: "White wine" },
       shortDescription: { it: "Vino bianco spumante amabile", en: "Off-dry sparkling white wine" },
@@ -161,7 +152,6 @@ export const wines: Wine[] = [
       it: "Bottiglia di Bianco Perla, vino bianco spumante secco",
       en: "Bottle of Bianco Perla, dry sparkling white wine",
     },
-    cardStyle: "lino",
     detail: {
       wineTypeLabel: { it: "Vino bianco", en: "White wine" },
       shortDescription: { it: "Vino bianco spumante secco", en: "Dry sparkling white wine" },
@@ -200,7 +190,6 @@ export const wines: Wine[] = [
       it: "Bottiglia di Carciofino, vino rosato spumante amabile",
       en: "Bottle of Carciofino, off-dry sparkling rosé wine",
     },
-    cardStyle: "lino",
     detail: {
       wineTypeLabel: { it: "Vino rosato", en: "Rosé wine" },
       shortDescription: { it: "Vino rosato spumante amabile", en: "Off-dry sparkling rosé wine" },
@@ -235,7 +224,6 @@ export const wines: Wine[] = [
       it: "Bottiglia di Robi, vino rosso spumante amabile",
       en: "Bottle of Robi, off-dry sparkling red wine",
     },
-    cardStyle: "lino",
     detail: {
       wineTypeLabel: { it: "Vino rosso", en: "Red wine" },
       shortDescription: { it: "Vino rosso spumante amabile", en: "Off-dry sparkling red wine" },
@@ -277,7 +265,6 @@ export const wines: Wine[] = [
       it: "Bottiglia di Il Generale, vino rosso spumante secco",
       en: "Bottle of Il Generale, dry sparkling red wine",
     },
-    cardStyle: "lino",
     detail: {
       wineTypeLabel: { it: "Vino rosso", en: "Red wine" },
       shortDescription: { it: "Vino rosso spumante secco", en: "Dry sparkling red wine" },
@@ -316,7 +303,6 @@ export const wines: Wine[] = [
       it: "Bottiglia di Punto Fermo, vino rosso fermo",
       en: "Bottle of Punto Fermo, still red wine",
     },
-    cardStyle: "lino",
     detail: {
       wineTypeLabel: { it: "Vino rosso", en: "Red wine" },
       shortDescription: { it: "Vino rosso fermo", en: "Still red wine" },
@@ -352,7 +338,6 @@ export const wines: Wine[] = [
       it: "Bottiglia di 1952, vino passito dolce",
       en: "Bottle of 1952, sweet passito wine",
     },
-    cardStyle: "lino",
     detail: {
       wineTypeLabel: { it: "Vino passito", en: "Passito wine" },
       shortDescription: { it: "Vino passito 1952 dolce", en: "1952 sweet passito wine" },

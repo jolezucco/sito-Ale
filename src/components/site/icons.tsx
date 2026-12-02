@@ -29,54 +29,6 @@ export function InstagramIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-/** Piccolo ornamento: tralcio di vite */
-export function VineOrnament(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 160 40"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.3"
-      strokeLinecap="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="M4 22 C30 22 40 12 62 16 C72 18 76 24 80 24 C84 24 88 18 98 16 C120 12 130 22 156 22" />
-      <path d="M62 16 C60 8 66 4 72 6 C70 12 66 15 62 16Z" fill="currentColor" fillOpacity="0.15" />
-      <path
-        d="M98 16 C100 8 94 4 88 6 C90 12 94 15 98 16Z"
-        fill="currentColor"
-        fillOpacity="0.15"
-      />
-      <circle cx="80" cy="30" r="2.4" fill="currentColor" stroke="none" />
-      <circle cx="76" cy="34" r="2.1" fill="currentColor" stroke="none" />
-      <circle cx="84" cy="34" r="2.1" fill="currentColor" stroke="none" />
-      <path d="M36 18 c-3 -6 2 -9 5 -7 M124 18 c3 -6 -2 -9 -5 -7" />
-    </svg>
-  );
-}
-
-/** Profilo di colline (decorazione) */
-export function HillsOrnament(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 400 80" fill="none" aria-hidden="true" preserveAspectRatio="none" {...props}>
-      <path
-        d="M0 80 L0 52 C60 30 110 30 160 46 C210 62 250 22 310 26 C350 29 380 40 400 46 L400 80 Z"
-        fill="currentColor"
-        fillOpacity="0.18"
-      />
-      <path
-        d="M0 80 L0 64 C70 48 120 54 180 62 C240 70 300 44 400 58 L400 80 Z"
-        fill="currentColor"
-        fillOpacity="0.28"
-      />
-      <g stroke="currentColor" strokeOpacity="0.35" strokeWidth="1">
-        <path d="M200 66 L230 52 M215 68 L245 54 M230 70 L260 56 M245 71 L275 58" />
-      </g>
-    </svg>
-  );
-}
-
 /**
  * Icona SEGNAPOSTO: bicchiere generico, identico per tutti i vini.
  * Quando saranno pronti i bicchieri definitivi (bollicine e colore per vino),

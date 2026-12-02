@@ -2,12 +2,10 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import { defineConfig } from "vite";
-import tsConfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig(async ({ command }) => {
   const plugins = [
     tailwindcss(),
-    tsConfigPaths({ projects: ["./tsconfig.json"] }),
     tanstackStart({
       // Blocca gli import client-side dei moduli server-only.
       importProtection: {
@@ -27,5 +25,5 @@ export default defineConfig(async ({ command }) => {
 
   plugins.push(react() as never);
 
-  return { plugins };
+  return { plugins, resolve: { tsconfigPaths: true } };
 });

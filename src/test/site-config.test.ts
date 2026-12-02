@@ -55,8 +55,11 @@ describe("Wine selection", () => {
     ]);
   });
 
-  it("uses the chosen 'lino' style for every card", () => {
-    expect(wines.every((w) => w.cardStyle === "lino")).toBe(true);
+  it("labels every wine type in both languages", () => {
+    for (const wine of wines) {
+      expect(translations.it.wines.types[wine.type].length).toBeGreaterThan(0);
+      expect(translations.en.wines.types[wine.type].length).toBeGreaterThan(0);
+    }
   });
 
   it("gives every wine a complete detail page", () => {

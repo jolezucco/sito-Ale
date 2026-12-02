@@ -32,7 +32,6 @@ export const translations = {
       eyebrow: "I vini",
       title: "La nostra selezione",
       types: { rosso: "Rosso", bianco: "Bianco", rosato: "Rosato", passito: "Passito" },
-      styleNote: "Proposta stile",
     },
     catalog: {
       title: "Il catalogo completo",
@@ -114,7 +113,6 @@ export const translations = {
       eyebrow: "The wines",
       title: "Our selection",
       types: { rosso: "Red", bianco: "White", rosato: "Rosé", passito: "Passito" },
-      styleNote: "Style option",
     },
     catalog: {
       title: "The full catalogue",
