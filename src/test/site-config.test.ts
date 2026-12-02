@@ -112,7 +112,14 @@ describe("Wine selection", () => {
 
   it("uses a real glass icon for the wines that have one", () => {
     const withGlass = wines.filter((wine) => wine.detail?.glassImage);
-    expect(withGlass.map((wine) => wine.id)).toEqual(["robi", "generale", "punto-fermo"]);
+    expect(withGlass.map((wine) => wine.id)).toEqual([
+      "prima-luna",
+      "corla",
+      "bianco-perla",
+      "robi",
+      "generale",
+      "punto-fermo",
+    ]);
 
     for (const wine of withGlass) {
       const file = join(

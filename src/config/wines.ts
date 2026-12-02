@@ -103,6 +103,7 @@ export const wines: Wine[] = [
         en: "Ideal as an aperitif and paired with sweet cured meats, fresh cheeses, delicate first and second courses or fish dishes.",
       },
       whatsappMessage: whatsappMessage("Prima Luna"),
+      glassImage: "/images/bicchieri/bianco-poche-bolle.webp",
     },
   },
   {
@@ -140,6 +141,7 @@ export const wines: Wine[] = [
         en: "Ideal both as a tasty aperitif and paired with blue or aged cheeses; at the end of a meal it is perfect with dry pastries, fruit tarts and leavened desserts.",
       },
       whatsappMessage: whatsappMessage("La Corla"),
+      glassImage: "/images/bicchieri/bianco-poche-bolle.webp",
     },
   },
   {
@@ -178,6 +180,7 @@ export const wines: Wine[] = [
         en: "Ideal throughout the meal with fried fish and vegetables, sushi and lightly spiced ethnic cuisine, filled first courses, fish tartare and soft-rind cheeses.",
       },
       whatsappMessage: whatsappMessage("Bianco Perla"),
+      glassImage: "/images/bicchieri/bianco-molte-bolle.webp",
     },
   },
   {
