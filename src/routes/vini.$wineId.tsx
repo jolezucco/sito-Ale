@@ -11,11 +11,12 @@ import {
 } from "lucide-react";
 
 import { Footer } from "@/components/site/Footer";
+import { WineGlassHeader } from "@/components/site/wineGlass";
 import { Header } from "@/components/site/Header";
 import { Reveal } from "@/components/site/Reveal";
 import { SensoryRadarChart } from "@/components/site/SensoryRadarChart";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
-import { SparklingGlassIcon, WhatsAppIcon } from "@/components/site/icons";
+import { WhatsAppIcon } from "@/components/site/icons";
 import { site, whatsappLink } from "@/config/site";
 import { wines } from "@/config/wines";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -102,34 +103,7 @@ function WineDetailPage() {
 
             {/* Colonna destra: icona bicchiere, tipo, titolo, descrizione */}
             <div>
-              <div className="inline-flex items-center gap-2.5 text-bordeaux">
-                {detail.glassImage ? (
-                  <img
-                    src={detail.glassImage}
-                    alt=""
-                    aria-hidden="true"
-                    width={92}
-                    height={160}
-                    className="h-7 w-auto shrink-0 object-contain"
-                  />
-                ) : (
-                  // SEGNAPOSTO: icona bicchiere generica, in attesa delle icone definitive.
-                  <SparklingGlassIcon
-                    className="h-5 w-5 shrink-0"
-                    role="img"
-                    aria-label={wd.sparklingIconLabel}
-                  />
-                )}
-                <span className="eyebrow">{detail.wineTypeLabel[lang]}</span>
-              </div>
-
-              <h1 id="wine-detail-title" className="mt-4 text-5xl text-foreground md:text-6xl">
-                {wine.name}
-              </h1>
-
-              <p className="mt-2 font-serif text-xl italic text-muted-foreground md:text-2xl">
-                {detail.shortDescription[lang]}
-              </p>
+              <WineGlassHeader wine={wine} detail={detail} />
 
               <p className="mt-6 text-base leading-relaxed text-foreground/90 md:text-lg">
                 {detail.description[lang]}

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Wine as WineGlass } from "lucide-react";
 
+import { GlassIcon, WineCardGlass } from "@/components/site/wineGlass";
 import type { Wine } from "@/config/wines";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { cn } from "@/lib/utils";
@@ -81,14 +82,32 @@ function TypeTag({
 /** Fondo crema, testo allineato a sinistra */
 function LinoCard({ wine }: CardProps) {
   const { lang } = useLanguage();
+  // Questi vini hanno un'icona bicchiere con posizione/dimensione dedicata.
+  const isCustom =
+    wine.id === "robi" ||
+    wine.id === "generale" ||
+    wine.id === "punto-fermo" ||
+    wine.id === "prima-luna";
+  const besideBottle = wine.id === "punto-fermo" || wine.id === "prima-luna";
   return (
     <article className={cn(base, "flex flex-col bg-cream p-6 shadow-soft")}>
-      <Bottle wine={wine} className="h-full flex-1" />
-      <div className="mt-5 border-t border-border pt-4">
-        <TypeTag wine={wine} className="text-muted-foreground" />
-        <h3 className="mt-2 text-3xl text-foreground">{wine.name}</h3>
-        <p className="mt-0.5 text-sm text-muted-foreground">{wine.subtitle[lang]}</p>
-      </div>
+      {besideBottle ? (
+        <div className="flex min-h-0 flex-1 items-end justify-center gap-5">
+          <Bottle wine={wine} className="h-full" />
+          <GlassIcon wine={wine} size={96} className="mb-2" />
+        </div>
+      ) : (
+        <Bottle wine={wine} className="h-full flex-1" />
+      )}
+      {isCustom ? (
+        <WineCardGlass wine={wine} />
+      ) : (
+        <div className="mt-5 border-t border-border pt-4">
+          <TypeTag wine={wine} className="text-muted-foreground" />
+          <h3 className="mt-2 text-3xl text-foreground">{wine.name}</h3>
+          <p className="mt-0.5 text-sm text-muted-foreground">{wine.subtitle[lang]}</p>
+        </div>
+      )}
     </article>
   );
 }
