@@ -159,9 +159,11 @@ describe("Wine selection", () => {
       "prima-luna",
       "corla",
       "bianco-perla",
+      "carciofino",
       "robi",
       "generale",
       "punto-fermo",
+      "passito",
     ]);
 
     for (const wine of withGlass) {

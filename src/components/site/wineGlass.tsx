@@ -1,5 +1,5 @@
 import { SparklingGlassIcon } from "@/components/site/icons";
-import type { Wine, WineDetail } from "@/config/wines";
+import { wineGlassScale, type Wine, type WineDetail } from "@/config/wines";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 /**
@@ -8,6 +8,7 @@ import { useLanguage } from "@/i18n/LanguageContext";
  * - Card: bicchiere piccolo accanto alla tipologia, in tutte le card.
  * - Pagina vino: per tutti i vini il bicchiere sta a destra del titolo.
  * Se il vino non ha un'immagine dedicata, viene usato il bicchiere SVG segnaposto.
+ * `glassScale` nel config ingrandisce il disegno per allinearlo agli altri.
  */
 
 export function GlassIcon({
@@ -55,7 +56,7 @@ export function WineGlassHeader({ wine, detail }: { wine: Wine; detail: WineDeta
         <h1 id="wine-detail-title" className="text-5xl text-foreground md:text-6xl">
           {wine.name}
         </h1>
-        <GlassIcon wine={wine} size={52} />
+        <GlassIcon wine={wine} size={52 * wineGlassScale(wine)} />
       </div>
       <p className="mt-2 font-serif text-xl italic text-muted-foreground md:text-2xl">
         {detail.shortDescription[lang]}

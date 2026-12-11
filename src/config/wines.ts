@@ -53,6 +53,13 @@ export type WineDetail = {
    * Se assente, viene usato il bicchiere SVG segnaposto.
    */
   glassImage?: string;
+  /**
+   * INGRANDIMENTO DEL BICCHIERE (opzionale, default 1)
+   * Serve per i disegni che hanno molto spazio vuoto attorno al calice
+   * (es. bolle che fluttuano in alto): alzando il valore il bicchiere
+   * appare della stessa dimensione degli altri, su card e pagina vino.
+   */
+  glassScale?: number;
 };
 
 export type Wine = {
@@ -72,6 +79,9 @@ const whatsappMessage = (wineName: string): Localized => ({
   en: `Hello, I would like to receive information about availability, shipping and price of ${wineName} wine.`,
   pl: `Cześć, chciałbym otrzymać informacje o dostępności, wysyłce i cenie wina ${wineName}.`,
 });
+
+/** Ingrandimento del bicchiere del vino (1 se non specificato). */
+export const wineGlassScale = (wine: Wine): number => wine.detail?.glassScale ?? 1;
 
 export const wines: Wine[] = [
   {
@@ -262,6 +272,10 @@ export const wines: Wine[] = [
         pl: "Idealne jako aperitif oraz do wszystkich posiłków z wędlinami, pizzą, pierwszymi daniami z pomidorami lub owocami morza, grillowanymi rybami i białym mięsem.",
       },
       whatsappMessage: whatsappMessage("Carciofino"),
+      glassImage: "/images/bicchieri/rosato-poche-bolle.webp",
+      // Il disegno ha le bolle che fluttuano sopra l'orlo: il calice
+      // occupa solo una parte dell'immagine, quindi va ingrandito.
+      glassScale: 1.25,
     },
   },
   {
@@ -454,6 +468,7 @@ export const wines: Wine[] = [
         pl: "Idealne jako wino do medytacji lub w połączeniu z serami pleśniowymi i bardzo dojrzałymi, foie gras, migdałowymi wypiekami i owocowymi tartami.",
       },
       whatsappMessage: whatsappMessage("1952"),
+      glassImage: "/images/bicchieri/passito-fermo.webp",
     },
   },
 ];

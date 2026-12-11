@@ -25,5 +25,13 @@ export default defineConfig(async ({ command }) => {
 
   plugins.push(react() as never);
 
-  return { plugins, resolve: { tsconfigPaths: true } };
+  return {
+    plugins,
+    resolve: { tsconfigPaths: true },
+    server: {
+      // La cartella foto/ raccoglie materiali grezzi (a volte aperti da altri
+      // programmi): il watcher andrebbe in errore EBUSY e fermerebbe il dev server.
+      watch: { ignored: ["**/foto/**"] },
+    },
+  };
 });

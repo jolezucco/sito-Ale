@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Wine as WineGlass } from "lucide-react";
 
 import type { Wine } from "@/config/wines";
+import { wineGlassScale } from "@/config/wines";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { cn } from "@/lib/utils";
 
@@ -54,6 +55,10 @@ function TypeTag({
   iconClassName?: string;
 }) {
   const { t } = useLanguage();
+  // Il bicchiere può essere ingrandito (glassScale) senza alzare la riga:
+  // i margini negativi compensano l'altezza extra e tengono allineate le card.
+  const iconHeight = 20 * wineGlassScale(wine);
+  const iconOverflow = (iconHeight - 20) / 2;
   return (
     <span
       className={cn(
@@ -68,7 +73,12 @@ function TypeTag({
           aria-hidden="true"
           width={92}
           height={160}
-          className={cn("h-5 w-auto shrink-0 object-contain", iconClassName)}
+          style={{
+            height: `${iconHeight}px`,
+            marginTop: `-${iconOverflow}px`,
+            marginBottom: `-${iconOverflow}px`,
+          }}
+          className={cn("w-auto shrink-0 object-contain", iconClassName)}
         />
       ) : (
         <WineGlass className={cn("h-4 w-4", iconClassName)} aria-hidden="true" strokeWidth={1.6} />
