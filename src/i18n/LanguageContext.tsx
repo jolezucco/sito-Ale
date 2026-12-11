@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
-import { translations, type Dictionary, type Lang } from "./translations";
+import { LANGS, translations, type Dictionary, type Lang } from "./translations";
 
 type LanguageContextValue = {
   lang: Lang;
@@ -11,13 +11,17 @@ type LanguageContextValue = {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 const STORAGE_KEY = "vendita-vini-lang";
 
+function isLang(value: string | null): value is Lang {
+  return LANGS.some((code) => code === value);
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("it");
 
   // Lingua salvata: letta solo dopo l'idratazione per evitare differenze server/client
   useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "it" || saved === "en") setLangState(saved);
+    if (isLang(saved)) setLangState(saved);
   }, []);
 
   useEffect(() => {

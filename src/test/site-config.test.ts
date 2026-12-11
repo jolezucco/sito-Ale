@@ -5,7 +5,24 @@ import { describe, expect, it } from "vitest";
 
 import { site, whatsappLink } from "@/config/site";
 import { wines, winesWithDetail } from "@/config/wines";
-import { translations } from "@/i18n/translations";
+import { LANGS, translations } from "@/i18n/translations";
+
+/** Percorsi puntati delle chiavi, per confrontare la struttura dei dizionari. */
+function keyPaths(value: unknown, prefix = ""): string[] {
+  if (!value || typeof value !== "object") return [prefix];
+  return Object.entries(value).flatMap(([key, child]) =>
+    keyPaths(child, prefix ? `${prefix}.${key}` : key),
+  );
+}
+
+describe("Translations", () => {
+  it("keeps the same keys in every language", () => {
+    const reference = keyPaths(translations.it).sort();
+    for (const lang of LANGS) {
+      expect(keyPaths(translations[lang]).sort(), `chiavi diverse in ${lang}`).toEqual(reference);
+    }
+  });
+});
 
 describe("WhatsApp link", () => {
   it("points to the configured number with the Italian message correctly encoded", () => {
@@ -55,10 +72,36 @@ describe("Wine selection", () => {
     ]);
   });
 
-  it("labels every wine type in both languages", () => {
+  it("labels every wine type in every language", () => {
     for (const wine of wines) {
-      expect(translations.it.wines.types[wine.type].length).toBeGreaterThan(0);
-      expect(translations.en.wines.types[wine.type].length).toBeGreaterThan(0);
+      for (const lang of LANGS) {
+        expect(translations[lang].wines.types[wine.type].length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("translates every wine field in every language", () => {
+    for (const wine of wines) {
+      const detail = wine.detail;
+      expect(detail, `${wine.name} non ha la scheda`).toBeDefined();
+      if (!detail) continue;
+
+      const localized = [
+        wine.subtitle,
+        wine.alt,
+        detail.wineTypeLabel,
+        detail.shortDescription,
+        detail.description,
+        detail.pairings,
+        detail.whatsappMessage,
+      ];
+
+      for (const lang of LANGS) {
+        for (const field of localized) {
+          expect(field[lang].trim().length, `${wine.name} senza testo ${lang}`).toBeGreaterThan(0);
+        }
+        expect(detail.whatsappMessage[lang]).toContain(wine.name);
+      }
     }
   });
 

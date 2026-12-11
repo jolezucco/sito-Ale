@@ -1,12 +1,16 @@
 /**
  * ============================================================
- *  TESTI DEL SITO (IT / EN)
+ *  TESTI DEL SITO (IT / EN / PL)
  * ============================================================
  * Qui trovi tutti i testi visibili. Modifica le stringhe mantenendo le chiavi.
  * Il "TESTO FORNITO DA ALE" va in about.title e about.body.
+ * Il blocco `pl` è una prima stesura da far revisionare prima della pubblicazione.
  */
 
-export type Lang = "it" | "en";
+/** Unica fonte delle lingue disponibili: usata da tipo, context e selettore. */
+export const LANGS = ["it", "en", "pl"] as const;
+
+export type Lang = (typeof LANGS)[number];
 
 export const translations = {
   it: {
@@ -171,6 +175,88 @@ export const translations = {
       buyCta: "Contact me on WhatsApp",
       downloadSheet: "Download the wine sheet",
       downloadSheetPending: "Technical sheet coming soon",
+    },
+  },
+  // PRIMA STESURA — da far revisionare prima della pubblicazione
+  pl: {
+    langLabel: "Wybierz język",
+    tagline: "Wina i wina musujące",
+    secondaryLogoLabel: "Comoda Bike",
+    hero: {
+      eyebrow: "Carcioffi · Sprzedaż win",
+      title: "Autentyczne wina z naszego regionu",
+      cta: "Poznaj nasze wina",
+      scrollHint: "Przewiń w dół",
+      scrollLabel: "Przewiń",
+      imageAlt: "Rzędy winorośli na wzgórzach, a w tle dom gospodarstwa",
+    },
+    about: {
+      eyebrow: "Nasza historia",
+      title: "Tytuł",
+      body: "Ten tekst opowie historię winnicy, jej więź z ziemią, sposób produkcji i filozofię stojącą za naszym wyborem win.",
+    },
+    wines: {
+      eyebrow: "Wina",
+      title: "Nasz wybór",
+      types: { rosso: "Czerwone", bianco: "Białe", rosato: "Różowe", passito: "Passito" },
+    },
+    catalog: {
+      title: "Pełny katalog",
+      cta: "Pobierz katalog PDF",
+      meta: "PDF",
+    },
+    labels: {
+      eyebrow: "Personalizowane etykiety",
+      title: "Wino z Twoją etykietą",
+      body: "Na wesela, chrzciny, rocznice i wyjątkowe okazje tworzymy spersonalizowane etykiety z imionami, datami i dedykacjami: oryginalny prezent, który opowiada Waszą historię.",
+      imageAlt: "Kolaż zabytkowych etykiet win i win musujących",
+    },
+    contact: {
+      eyebrow: "Kontakt",
+      title: "Odwiedź nas",
+      subtitle: "Skontaktuj się z nami, aby poznać nasze wina lub zaplanować wizytę.",
+      whatsapp: "WhatsApp",
+      email: "E-mail",
+      instagram: "Instagram",
+      address: "Adres",
+      openMaps: "Otwórz w Google Maps",
+      mapTitle: "Mapa z lokalizacją gospodarstwa",
+      imageAlt: "Kiście ciemnych winogron wśród liści winorośli",
+    },
+    footer: {
+      rights: "Vendita Vini. Wszelkie prawa zastrzeżone.",
+      privacy: "Polityka prywatności",
+      cookie: "Polityka cookies",
+      contacts: "Kontakt",
+      legal: "Informacje",
+    },
+    whatsapp: {
+      label: "Skontaktuj się z nami na WhatsApp",
+      message: "Dzień dobry, chciałbym otrzymać więcej informacji o Waszych winach.",
+    },
+    wineDetail: {
+      backToWines: "Wróć do win",
+      sparklingIconLabel: "Musowanie wina",
+      technicalTitle: "Informacje techniczne",
+      servingTemp: "Temperatura podawania",
+      alcohol: "Alkohol",
+      grapes: "Odmiany winogron",
+      sensoryTitle: "Profil sensoryczny",
+      sensoryScaleHint: "Skala od 1 do 4",
+      sensoryLabels: {
+        sweetness: "Słodkość",
+        acidity: "Kwasowość",
+        fruitiness: "Owocowość",
+        body: "Ciało",
+        aroma: "Aromat",
+      },
+      pairingsTitle: "Dobór do potraw",
+      buyTitle: "Jak kupić",
+      buyText:
+        "Aby poznać dostępność, sposoby wysyłki i ceny, skontaktuj się z nami bezpośrednio przez WhatsApp.",
+      buyCta: "Napisz do nas na WhatsApp",
+      downloadSheet: "Pobierz kartę wina",
+      downloadSheetPending: "Karta techniczna w przygotowaniu",
     },
   },
 } as const;
