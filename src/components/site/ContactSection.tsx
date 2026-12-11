@@ -1,5 +1,5 @@
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 import { site, whatsappLink } from "@/config/site";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -18,6 +18,9 @@ type ContactItem = {
 export function ContactSection() {
   const { t } = useLanguage();
   const c = site.contacts;
+  // La mappa di Google viene caricata solo dopo il clic: prima nessun
+  // dato viene inviato a Google e nessun cookie di terze parti viene creato.
+  const [mapVisible, setMapVisible] = useState(false);
 
   const items: ContactItem[] = [
     {
@@ -109,14 +112,34 @@ export function ContactSection() {
             </ul>
 
             <div className="flex flex-col border-t border-border/80 lg:border-l lg:border-t-0">
-              {/* MAPPA GOOGLE — URL in src/config/site.ts (googleMapsEmbedUrl) */}
-              <iframe
-                src={site.contacts.googleMapsEmbedUrl}
-                title={t.contact.mapTitle}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="block aspect-[4/3] w-full flex-1 border-0 lg:aspect-auto lg:min-h-[20rem]"
-              />
+              {/* MAPPA GOOGLE — caricata solo su clic (nessun cookie prima del consenso).
+                  URL in src/config/site.ts (googleMapsEmbedUrl) */}
+              {mapVisible ? (
+                <iframe
+                  src={c.googleMapsEmbedUrl}
+                  title={t.contact.mapTitle}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="block aspect-[4/3] w-full flex-1 border-0 lg:aspect-auto lg:min-h-[20rem]"
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setMapVisible(true)}
+                  aria-label={`${t.contact.mapShow}. ${t.contact.mapConsent}`}
+                  className="group flex aspect-[4/3] w-full flex-1 flex-col items-center justify-center gap-3 border-0 bg-cream px-6 text-center transition-colors duration-300 hover:bg-cream/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vine/40 focus-visible:ring-inset lg:aspect-auto lg:min-h-[20rem]"
+                >
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-vine/25 bg-card text-vine shadow-soft transition-transform duration-300 group-hover:scale-105">
+                    <MapPin className="h-5 w-5" aria-hidden="true" strokeWidth={1.7} />
+                  </span>
+                  <span className="text-sm font-semibold text-vine-deep underline decoration-vine/30 underline-offset-4 transition-colors duration-300 group-hover:decoration-vine">
+                    {t.contact.mapShow}
+                  </span>
+                  <span className="max-w-[24rem] text-xs leading-relaxed text-muted-foreground">
+                    {t.contact.mapConsent}
+                  </span>
+                </button>
+              )}
               <a
                 href={site.contacts.googleMapsUrl}
                 target="_blank"

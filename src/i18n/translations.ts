@@ -54,7 +54,9 @@ export const translations = {
       instagram: "Instagram",
       address: "Indirizzo",
       openMaps: "Apri in Google Maps",
-      mapTitle: "Mappa con la posizione dell’azienda",
+      mapTitle: "Mappa con la posizione dell'azienda",
+      mapShow: "Mostra la mappa",
+      mapConsent: "Cliccando accetti i cookie di Google.",
       imageAlt: "Grappoli di uva nera tra le foglie della vigna",
     },
     footer: {
@@ -135,6 +137,8 @@ export const translations = {
       address: "Address",
       openMaps: "Open in Google Maps",
       mapTitle: "Map showing the estate location",
+      mapShow: "Show the map",
+      mapConsent: "By clicking you accept Google cookies.",
       imageAlt: "Bunches of black grapes among the vine leaves",
     },
     footer: {
@@ -216,6 +220,8 @@ export const translations = {
       address: "Adres",
       openMaps: "Otwórz w Google Maps",
       mapTitle: "Mapa z lokalizacją gospodarstwa",
+      mapShow: "Pokaż mapę",
+      mapConsent: "Klikając, akceptujesz pliki cookie Google.",
       imageAlt: "Kiście ciemnych winogron wśród liści winorośli",
     },
     footer: {
