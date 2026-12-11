@@ -26,11 +26,8 @@ export const translations = {
       imageAlt: "Filari di vigna sulle colline, con la casa dell’azienda sullo sfondo",
     },
     about: {
-      eyebrow: "La nostra storia",
-      // TESTO FORNITO DA ALE — titolo
-      title: "Titolo",
-      // TESTO FORNITO DA ALE — testo
-      body: "Descrizione che ci manderai!🤙🤙",
+      title: "La cantina",
+      body: "Siamo una piccola realtà a conduzione familiare, dove il legame con il territorio si traduce in vini genuini, onesti e dal prezzo accessibile. Produciamo prevalentemente spumanti e frizzanti dal carattere artigianale: grazie a un uso minimo di solfiti, le nostre bottiglie non cercano il lungo invecchiamento, ma regalano il meglio della loro fragranza se bevute giovani e fresche. Vini sinceri, pensati per essere stappati e goduti in compagnia. Scoprili qui sotto.",
     },
     wines: {
       eyebrow: "I vini",
@@ -109,9 +106,8 @@ export const translations = {
       imageAlt: "Vineyard rows on the hills, with the estate house in the background",
     },
     about: {
-      eyebrow: "Our story",
-      title: "Title",
-      body: "This text will tell the story of the estate, its bond with the land, the way we produce and the philosophy behind our selection of wines.",
+      title: "The winery",
+      body: "We are a small family-run estate, where our bond with the land turns into genuine, honest wines at an accessible price. We mainly make sparkling and semi-sparkling wines with a craft character: thanks to a minimal use of sulphites, our bottles are not made for long ageing but give their best fragrance when drunk young and fresh. Sincere wines, meant to be uncorked and enjoyed in good company. Discover them below.",
     },
     wines: {
       eyebrow: "The wines",
@@ -191,9 +187,8 @@ export const translations = {
       imageAlt: "Rzędy winorośli na wzgórzach, a w tle dom gospodarstwa",
     },
     about: {
-      eyebrow: "Nasza historia",
-      title: "Tytuł",
-      body: "Ten tekst opowie historię winnicy, jej więź z ziemią, sposób produkcji i filozofię stojącą za naszym wyborem win.",
+      title: "Winnica",
+      body: "Jesteśmy małą, rodzinną firmą, w której więź z terroir przekłada się na wina szczere, uczciwe i w przystępnej cenie. Produkujemy głównie wina musujące i lekko musujące o rzemieślniczym charakterze: dzięki minimalnemu użyciu siarczynów nasze butelki nie są przeznaczone do długiego dojrzewania, lecz najlepiej oddają swój aromat pite młodo i świeżo. Wina szczere, stworzone po to, by je otwierać i delektować się nimi w dobrym towarzystwie. Odkryj je poniżej.",
     },
     wines: {
       eyebrow: "Wina",
