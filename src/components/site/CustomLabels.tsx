@@ -4,9 +4,9 @@ import { Reveal } from "./Reveal";
 
 /**
  * Sezione "Etichette personalizzate" — sotto il catalogo.
- * FOTO: collage di etichette d'epoca (ritagliato in 4:5 per la card).
+ * FOTO: collage di etichette su sfondo crema (come la sezione).
  * Per cambiarla basta sostituire public/images/etichette/etichette-personalizzate.webp
- * con un'altra immagine dello stesso formato.
+ * con un'altra immagine dello stesso formato (proporzioni libere).
  */
 const LABELS_IMAGE = "/images/etichette/etichette-personalizzate.webp";
 
@@ -32,9 +32,9 @@ export function CustomLabels() {
               alt={t.labels.imageAlt}
               loading="lazy"
               decoding="async"
-              width={495}
-              height={619}
-              className="aspect-[4/5] w-full rounded-2xl object-cover shadow-soft md:mx-auto md:max-w-sm"
+              width={900}
+              height={965}
+              className="w-full md:mx-auto md:max-w-sm"
             />
           </Reveal>
         </div>
