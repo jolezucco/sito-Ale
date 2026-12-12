@@ -4,9 +4,10 @@ import { Reveal } from "./Reveal";
 
 /**
  * Sezione "Etichette personalizzate" — sotto il catalogo.
- * FOTO: collage di etichette su sfondo crema (come la sezione).
- * Per cambiarla basta sostituire public/images/etichette/etichette-personalizzate.webp
- * con un'altra immagine dello stesso formato (proporzioni libere).
+ * FOTO: collage di etichette su fondo verde, dello stesso verde della card (bg-vine).
+ * Il riquadro (angoli arrotondati, ombra, spaziatura) è fatto qui in CSS, non nella foto:
+ * se cambi il verde della card, rigenera l'immagine con lo stesso colore di sfondo.
+ * Per cambiarla basta sostituire public/images/etichette/etichette-personalizzate.webp.
  */
 const LABELS_IMAGE = "/images/etichette/etichette-personalizzate.webp";
 
@@ -26,16 +27,19 @@ export function CustomLabels() {
           </Reveal>
 
           <Reveal delay={120}>
-            {/* FOTO TIPI DI ETICHETTE — percorso in cima a questo file */}
-            <img
-              src={LABELS_IMAGE}
-              alt={t.labels.imageAlt}
-              loading="lazy"
-              decoding="async"
-              width={900}
-              height={965}
-              className="w-full md:mx-auto md:max-w-sm"
-            />
+            {/* FOTO TIPI DI ETICHETTE — percorso in cima a questo file.
+                Il riquadro è CSS: l'immagine non viene mai tagliata. */}
+            <div className="rounded-3xl bg-vine p-3 shadow-soft md:mx-auto md:max-w-sm md:p-4">
+              <img
+                src={LABELS_IMAGE}
+                alt={t.labels.imageAlt}
+                loading="lazy"
+                decoding="async"
+                width={900}
+                height={965}
+                className="w-full"
+              />
+            </div>
           </Reveal>
         </div>
       </div>
