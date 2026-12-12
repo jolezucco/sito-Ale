@@ -1,3 +1,5 @@
+import { Link } from "@tanstack/react-router";
+
 import { site } from "@/config/site";
 import { useLanguage } from "@/i18n/LanguageContext";
 
@@ -66,14 +68,14 @@ export function Footer() {
           <h2 className="eyebrow font-sans text-[0.7rem] text-mustard">{t.footer.legal}</h2>
           <ul className="mt-4 space-y-2.5 text-sm">
             <li>
-              <a className={linkCls} href={site.legal.privacyUrl}>
+              <Link className={linkCls} to={site.legal.privacyPage} hash={site.legal.privacyHash}>
                 {t.footer.privacy}
-              </a>
+              </Link>
             </li>
             <li>
-              <a className={linkCls} href={site.legal.cookieUrl}>
+              <Link className={linkCls} to={site.legal.privacyPage} hash={site.legal.cookieHash}>
                 {t.footer.cookie}
-              </a>
+              </Link>
             </li>
           </ul>
         </div>

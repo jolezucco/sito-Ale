@@ -53,8 +53,10 @@ export const site = {
 
   legal: {
     vatNumber: "P.IVA 01803970332",
-    privacyUrl: "#privacy-policy",
-    cookieUrl: "#cookie-policy",
+    /** Pagina unica "Privacy e Cookie" (rotta /privacy) con le due sezioni */
+    privacyPage: "/privacy",
+    privacyHash: "privacy",
+    cookieHash: "cookie",
   },
 } as const;
 
