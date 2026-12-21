@@ -273,9 +273,6 @@ export const wines: Wine[] = [
       },
       whatsappMessage: whatsappMessage("Carciofino"),
       glassImage: "/images/bicchieri/rosato-poche-bolle.webp",
-      // Il disegno ha le bolle che fluttuano sopra l'orlo: il calice
-      // occupa solo una parte dell'immagine, quindi va ingrandito.
-      glassScale: 1.25,
     },
   },
   {

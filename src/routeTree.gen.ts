@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as R404RouteImport } from './routes/404'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ViniWineIdRouteImport } from './routes/vini.$wineId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const R404Route = R404RouteImport.update({
+  id: '/404',
+  path: '/404',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -31,30 +37,34 @@ const ViniWineIdRoute = ViniWineIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/404': typeof R404Route
   '/privacy': typeof PrivacyRoute
   '/vini/$wineId': typeof ViniWineIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/404': typeof R404Route
   '/privacy': typeof PrivacyRoute
   '/vini/$wineId': typeof ViniWineIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/404': typeof R404Route
   '/privacy': typeof PrivacyRoute
   '/vini/$wineId': typeof ViniWineIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/privacy' | '/vini/$wineId'
+  fullPaths: '/' | '/404' | '/privacy' | '/vini/$wineId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/privacy' | '/vini/$wineId'
-  id: '__root__' | '/' | '/privacy' | '/vini/$wineId'
+  to: '/' | '/404' | '/privacy' | '/vini/$wineId'
+  id: '__root__' | '/' | '/404' | '/privacy' | '/vini/$wineId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  R404Route: typeof R404Route
   PrivacyRoute: typeof PrivacyRoute
   ViniWineIdRoute: typeof ViniWineIdRoute
 }
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/404': {
+      id: '/404'
+      path: '/404'
+      fullPath: '/404'
+      preLoaderRoute: typeof R404RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  R404Route: R404Route,
   PrivacyRoute: PrivacyRoute,
   ViniWineIdRoute: ViniWineIdRoute,
 }

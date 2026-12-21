@@ -17,7 +17,7 @@ export const site = {
   /** LOGO COMODA BIKE — public/images/loghi/logo-comoda-bike.png */
   logoSecondary: "/images/loghi/logo-comoda-bike.png",
   /** LINK DEL LOGO COMODA BIKE */
-  logoSecondaryUrl: "https://www.lacomodabike.it/",
+  logoSecondaryUrl: "https://www.lacomodabike2.it/",
 
   /** IMMAGINE DELLA VIGNA (hero) — versione desktop e versione verticale per smartphone */
   heroImage: "/images/hero-vigna.webp",

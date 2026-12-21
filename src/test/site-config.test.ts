@@ -24,6 +24,77 @@ describe("Translations", () => {
   });
 });
 
+describe("Privacy and Cookie Policy", () => {
+  it("has meta, privacy sections, cookie table and closing blocks in every language", () => {
+    for (const lang of LANGS) {
+      const legal = translations[lang].legalPage;
+      expect(legal.meta.title.trim().length, `${lang}: meta title vuoto`).toBeGreaterThan(0);
+      expect(
+        legal.meta.description.trim().length,
+        `${lang}: meta description vuota`,
+      ).toBeGreaterThan(0);
+      expect(legal.privacy.blocks.length, `${lang}: sezioni privacy mancanti`).toBeGreaterThan(8);
+      expect("updated" in legal.privacy, `${lang}: data aggiornamento non più mostrata`).toBe(
+        false,
+      );
+      expect(legal.cookie.blocks.length, `${lang}: sezioni cookie mancanti`).toBeGreaterThan(0);
+      expect(legal.cookie.table.headers).toHaveLength(6);
+      expect(legal.cookie.table.rows).toHaveLength(2);
+      for (const row of legal.cookie.table.rows) {
+        expect(row).toHaveLength(legal.cookie.table.headers.length);
+      }
+      expect(legal.cookie.closingBlocks.length).toBeGreaterThan(0);
+      expect("contents" in legal, `${lang}: indice interno non più previsto`).toBe(false);
+      expect(JSON.stringify(legal)).toContain("vendita-vini-lang");
+    }
+  });
+
+  it("uses the agreed Google Maps notice and links to the Google policy", () => {
+    expect(translations.it.contact.mapConsent).toContain(
+      "Cliccando verrà caricata una mappa di Google Maps, che potrebbe utilizzare cookie e trattare dati personali.",
+    );
+    for (const lang of LANGS) {
+      expect(translations[lang].contact.mapConsent).toContain(
+        "https://policies.google.com/privacy",
+      );
+      expect(translations[lang].contact.mapConsent).not.toMatch(
+        /accetti i cookie di Google|accept Google cookies|akceptujesz pliki cookie Google/,
+      );
+    }
+  });
+
+  it("keeps the Polish tax identifiers and avoids generic Article 28 claims", () => {
+    const plLegal = JSON.stringify(translations.pl.legalPage);
+    expect(plLegal).toContain("Codice Fiscale (kod identyfikacji podatkowej)");
+    expect(plLegal).toContain("Partita IVA (numer VAT)");
+    expect(plLegal).not.toMatch(/art\.?\s*28/i);
+    const allLegal = LANGS.map((lang) => JSON.stringify(translations[lang].legalPage)).join(" ");
+    expect(allLegal).toContain("https://policies.google.com/privacy");
+    expect(allLegal).toContain("https://policies.google.com/technologies/cookies");
+    expect(allLegal).toContain("https://www.garanteprivacy.it");
+  });
+
+  it("names Cloudflare as the hosting provider in every language", () => {
+    for (const lang of LANGS) {
+      const legal = JSON.stringify(translations[lang].legalPage);
+      expect(legal, `${lang}: fornitore di hosting mancante`).toContain("Cloudflare");
+      expect(legal, `${lang}: riferimento obsoleto a Vercel`).not.toMatch(/Vercel/i);
+    }
+  });
+});
+
+describe("Not found page", () => {
+  it("has localized title, description and call to action in every language", () => {
+    for (const lang of LANGS) {
+      const nf = translations[lang].notFound;
+      expect(nf.metaTitle.trim().length, `${lang}: meta title 404 vuoto`).toBeGreaterThan(0);
+      expect(nf.title.trim().length, `${lang}: titolo 404 vuoto`).toBeGreaterThan(0);
+      expect(nf.description.trim().length, `${lang}: descrizione 404 vuota`).toBeGreaterThan(0);
+      expect(nf.cta.trim().length, `${lang}: CTA 404 vuota`).toBeGreaterThan(0);
+    }
+  });
+});
+
 describe("WhatsApp link", () => {
   it("points to the configured number with the Italian message correctly encoded", () => {
     const link = whatsappLink(translations.it.whatsapp.message);

@@ -7,16 +7,7 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: [
-      "dist",
-      "dist-ssr",
-      ".output",
-      ".vinxi",
-      ".vercel",
-      ".tanstack",
-      ".nitro",
-      ".wrangler",
-    ],
+    ignores: ["dist", "dist-ssr", ".output", ".vinxi", ".tanstack", ".wrangler"],
   },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],

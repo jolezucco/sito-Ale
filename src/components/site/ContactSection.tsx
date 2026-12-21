@@ -5,6 +5,7 @@ import { site, whatsappLink } from "@/config/site";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 import { InstagramIcon, WhatsAppIcon } from "./icons";
+import { InlineLinkText } from "./InlineLinkText";
 import { Reveal } from "./Reveal";
 
 type ContactItem = {
@@ -123,22 +124,30 @@ export function ContactSection() {
                   className="block aspect-[4/3] w-full flex-1 border-0 lg:aspect-auto lg:min-h-[20rem]"
                 />
               ) : (
-                <button
-                  type="button"
-                  onClick={() => setMapVisible(true)}
-                  aria-label={`${t.contact.mapShow}. ${t.contact.mapConsent}`}
-                  className="group flex aspect-[4/3] w-full flex-1 flex-col items-center justify-center gap-3 border-0 bg-cream px-6 text-center transition-colors duration-300 hover:bg-cream/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vine/40 focus-visible:ring-inset lg:aspect-auto lg:min-h-[20rem]"
-                >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-vine/25 bg-card text-vine shadow-soft transition-transform duration-300 group-hover:scale-105">
-                    <MapPin className="h-5 w-5" aria-hidden="true" strokeWidth={1.7} />
-                  </span>
-                  <span className="text-sm font-semibold text-vine-deep underline decoration-vine/30 underline-offset-4 transition-colors duration-300 group-hover:decoration-vine">
-                    {t.contact.mapShow}
-                  </span>
-                  <span className="max-w-[24rem] text-xs leading-relaxed text-muted-foreground">
-                    {t.contact.mapConsent}
-                  </span>
-                </button>
+                <div className="flex aspect-[4/3] w-full flex-1 flex-col items-center justify-center gap-3 bg-cream px-6 py-5 text-center lg:aspect-auto lg:min-h-[20rem]">
+                  <button
+                    type="button"
+                    onClick={() => setMapVisible(true)}
+                    aria-describedby="map-consent"
+                    className="group inline-flex flex-col items-center gap-3 rounded-2xl border-0 bg-transparent p-2 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vine/40"
+                  >
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full border border-vine/25 bg-card text-vine shadow-soft transition-transform duration-300 group-hover:scale-105">
+                      <MapPin className="h-5 w-5" aria-hidden="true" strokeWidth={1.7} />
+                    </span>
+                    <span className="text-sm font-semibold text-vine-deep underline decoration-vine/30 underline-offset-4 transition-colors duration-300 group-hover:decoration-vine">
+                      {t.contact.mapShow}
+                    </span>
+                  </button>
+                  <p
+                    id="map-consent"
+                    className="max-w-[25rem] text-xs leading-relaxed text-muted-foreground"
+                  >
+                    <InlineLinkText
+                      text={t.contact.mapConsent}
+                      linkClassName="font-medium text-vine-deep underline decoration-vine/30 underline-offset-4 transition-colors hover:decoration-vine"
+                    />
+                  </p>
+                </div>
               )}
               <a
                 href={site.contacts.googleMapsUrl}
