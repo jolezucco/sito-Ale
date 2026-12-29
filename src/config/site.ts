@@ -26,6 +26,9 @@ export const site = {
   /** FOTO DI SFONDO DEI CONTATTI */
   contactImage: "/images/contatti-sfondo.webp",
 
+  /** FOTO DELLE ETICHETTE PERSONALIZZATE — collage su fondo verde */
+  labelsImage: "/images/etichette/etichette-personalizzate.webp",
+
   /** CATALOGO PDF — sostituisci public/catalogo/catalogo-vini.pdf */
   catalogPdf: "/catalogo/catalogo-vini.pdf",
 

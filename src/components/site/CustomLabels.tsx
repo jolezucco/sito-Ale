@@ -1,3 +1,4 @@
+import { site } from "@/config/site";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 import { Reveal } from "./Reveal";
@@ -7,9 +8,8 @@ import { Reveal } from "./Reveal";
  * FOTO: collage di etichette su fondo verde; la cornice usa lo stesso verde (#507501).
  * Il riquadro (angoli arrotondati, ombra, spaziatura) è fatto qui in CSS, non nella foto:
  * se cambi il verde della foto, aggiorna anche bg-[#507501] qui sotto.
- * Per cambiarla basta sostituire public/images/etichette/etichette-personalizzate.webp.
+ * Il percorso dell'immagine è in src/config/site.ts (labelsImage).
  */
-const LABELS_IMAGE = "/images/etichette/etichette-personalizzate.webp";
 
 export function CustomLabels() {
   const { t } = useLanguage();
@@ -27,11 +27,11 @@ export function CustomLabels() {
           </Reveal>
 
           <Reveal delay={120}>
-            {/* FOTO TIPI DI ETICHETTE — percorso in cima a questo file.
+            {/* FOTO TIPI DI ETICHETTE — percorso in src/config/site.ts (labelsImage).
                 Il riquadro è CSS: l'immagine non viene mai tagliata. */}
             <div className="rounded-3xl bg-[#507501] p-3 shadow-soft md:mx-auto md:max-w-sm md:p-4">
               <img
-                src={LABELS_IMAGE}
+                src={site.labelsImage}
                 alt={t.labels.imageAlt}
                 loading="lazy"
                 decoding="async"
