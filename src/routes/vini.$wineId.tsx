@@ -95,8 +95,8 @@ function WineDetailPage() {
               <img
                 src={wine.image}
                 alt={wine.alt[lang]}
-                width={240}
-                height={720}
+                width={300}
+                height={900}
                 className="h-full max-h-[26rem] w-auto object-contain md:max-h-[29rem]"
               />
             </div>

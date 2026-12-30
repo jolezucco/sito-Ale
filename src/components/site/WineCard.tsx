@@ -34,8 +34,8 @@ function Bottle({
         alt={wine.alt[lang]}
         loading="lazy"
         decoding="async"
-        width={240}
-        height={720}
+        width={300}
+        height={900}
         className={cn(
           "h-full w-auto max-w-full object-contain transition-transform duration-700 ease-out md:group-hover:-translate-y-1 md:group-hover:scale-[1.03]",
           imgClassName,

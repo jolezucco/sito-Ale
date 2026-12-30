@@ -93,7 +93,7 @@ export const wines: Wine[] = [
       pl: "Białe wino musujące",
     },
     type: "bianco",
-    image: bottle("bottiglia-bianco.webp"),
+    image: bottle("bottiglia-prima-luna.webp"),
     alt: {
       it: "Bottiglia di Prima Luna, vino bianco spumante secco",
       en: "Bottle of Prima Luna, dry sparkling white wine",
@@ -139,7 +139,7 @@ export const wines: Wine[] = [
       pl: "Białe wino musujące",
     },
     type: "bianco",
-    image: bottle("bottiglia-bianco.webp"),
+    image: bottle("bottiglia-corla.webp"),
     alt: {
       it: "Bottiglia di La Corla, vino bianco spumante amabile",
       en: "Bottle of La Corla, off-dry sparkling white wine",
@@ -188,7 +188,7 @@ export const wines: Wine[] = [
       pl: "Białe wino musujące",
     },
     type: "bianco",
-    image: bottle("bottiglia-bianco.webp"),
+    image: bottle("bottiglia-bianco-perla.webp"),
     alt: {
       it: "Bottiglia di Bianco Perla, vino bianco spumante secco",
       en: "Bottle of Bianco Perla, dry sparkling white wine",
@@ -238,7 +238,7 @@ export const wines: Wine[] = [
       pl: "Różowe wino musujące",
     },
     type: "rosato",
-    image: bottle("bottiglia-rosato.webp"),
+    image: bottle("bottiglia-carciofino.webp"),
     alt: {
       it: "Bottiglia di Carciofino, vino rosato spumante amabile",
       en: "Bottle of Carciofino, off-dry sparkling rosé wine",
@@ -284,7 +284,7 @@ export const wines: Wine[] = [
       pl: "Czerwone wino musujące",
     },
     type: "rosso",
-    image: bottle("bottiglia-rosso.webp"),
+    image: bottle("bottiglia-robi.webp"),
     alt: {
       it: "Bottiglia di Robi, vino rosso spumante amabile",
       en: "Bottle of Robi, off-dry sparkling red wine",
@@ -336,7 +336,7 @@ export const wines: Wine[] = [
       pl: "Czerwone wino musujące",
     },
     type: "rosso",
-    image: bottle("bottiglia-rosso.webp"),
+    image: bottle("bottiglia-generale.webp"),
     alt: {
       it: "Bottiglia di Il Generale, vino rosso spumante secco",
       en: "Bottle of Il Generale, dry sparkling red wine",
@@ -431,7 +431,7 @@ export const wines: Wine[] = [
       pl: "Wino passito",
     },
     type: "passito",
-    image: bottle("bottiglia-passito.webp"),
+    image: bottle("bottiglia-1952.webp"),
     alt: {
       it: "Bottiglia di 1952, vino passito dolce",
       en: "Bottle of 1952, sweet passito wine",
