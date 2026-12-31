@@ -385,7 +385,7 @@ export const wines: Wine[] = [
       pl: "Czerwone wino spokojne",
     },
     type: "rosso",
-    image: bottle("bottiglia-rosso.webp"),
+    image: bottle("bottiglia-punto-fermo.webp"),
     alt: {
       it: "Bottiglia di Punto Fermo, vino rosso fermo",
       en: "Bottle of Punto Fermo, still red wine",
